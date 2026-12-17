@@ -236,7 +236,7 @@ function S.run_null_and_score(t)
 	t.eq(Runs.Score(good()), 300900)
 end
 function S.hero_validation(t)
-	local run: any = { durationSeconds = 60, kills = 20, level = 2, gold = 5 }
+	local run: any = { durationSeconds = 60, kills = 20, level = 2, gold = 5, bossesKilled = 0, victory = false }
 	t.ok((Runs.Validate(run, Content)))
 	run.heroId = "knight"
 	t.ok((Runs.Validate(run, Content)))
