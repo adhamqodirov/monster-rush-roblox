@@ -119,7 +119,7 @@ function Hud:_buildHud()
 		root,
 		"",
 		UDim2.fromOffset(500, 70),
-		UDim2.fromScale(0.5, 0.3),
+		UDim2.fromScale(0.5, 0.2),
 		Vector2.new(0.5, 0.5),
 		Color3.fromRGB(255, 120, 90)
 	)

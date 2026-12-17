@@ -7,6 +7,7 @@ local Content = require(Shared.Content)
 local Wire = require(Shared.Wire)
 local Net = require(script.Parent.Net)
 local Util = require(script.Parent.Util)
+local Sfx = require(script.Parent.Sfx)
 
 local S = Util.S
 local state = Net.state
@@ -96,6 +97,7 @@ function View.new(folder: Folder, fx, rig, hud)
 		axes = {},
 		auras = {},
 		telegraphCursor = 0,
+		sfx = Sfx.new(),
 	}, View)
 	for i = 1, 200 do
 		local p = Util.part(Enum.PartType.Ball, Vector3.one, Color3.new(1, 1, 1), Enum.Material.Neon)
@@ -224,6 +226,7 @@ function View:HandleBatch(b)
 	local fx = self.fx
 	local h = b.h
 	if h then
+		self.sfx:Play("hit")
 		for i = 1, #h, 5 do
 			local id, x, y, amount, crit = h[i], h[i + 1], h[i + 2], h[i + 3], h[i + 4]
 			local e = state.enemies[id]
@@ -235,6 +238,7 @@ function View:HandleBatch(b)
 	end
 	local k = b.k
 	if k then
+		self.sfx:Play("kill")
 		for i = 1, #k, 4 do
 			local id, def, x, y = k[i], k[i + 1], k[i + 2], k[i + 3]
 			local boss = def >= HEIGHT_BOSS_MIN
@@ -300,9 +304,9 @@ function View:_fx(kind, a, b, c, d, e, f)
 		fx:Burst(Vector2.new(a, b), c, PAL[d], e, f, f)
 	elseif kind == FX.Beam then
 		if e > 3 then
-			fx:Beam(Util.toWorld(Vector2.new(c, d), 30), Util.toWorld(Vector2.new(c, d), 1), 1.4, PAL[f], 0.2)
+			fx:Beam(Util.toWorld(Vector2.new(c, d), 30), Util.toWorld(Vector2.new(c, d), 1), 0.7, PAL[f], 0.2)
 		else
-			fx:Beam(Util.toWorld(Vector2.new(a, b), 2), Util.toWorld(Vector2.new(c, d), 2), 0.8, PAL[f], 0.18)
+			fx:Beam(Util.toWorld(Vector2.new(a, b), 2), Util.toWorld(Vector2.new(c, d), 2), 0.4, PAL[f], 0.18)
 		end
 	elseif kind == FX.Trauma then
 		fx:AddTrauma(a)
@@ -314,6 +318,9 @@ function View:_fx(kind, a, b, c, d, e, f)
 		t.size = c * 2 * S
 	elseif kind == FX.Banner then
 		self.hud:Banner(a, b)
+		if a == 1 then
+			self.sfx:Play("boss")
+		end
 	elseif kind == FX.Nudge then
 		self.rig:Nudge(Vector2.new(a, b))
 	elseif kind == FX.HeroHurt then
@@ -321,6 +328,7 @@ function View:_fx(kind, a, b, c, d, e, f)
 		fx:Burst(Vector2.new(b, c), 8, PAL[13], 4, 0.35, 0.5)
 		if a == state.mySlot then
 			fx:AddTrauma(0.35)
+			self.sfx:Play("hurt")
 		end
 	elseif kind == FX.Heal then
 		fx:Burst(Vector2.new(b, c), 12, PAL[12], 3, 0.6, 0.6)
