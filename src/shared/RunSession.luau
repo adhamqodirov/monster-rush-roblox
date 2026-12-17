@@ -238,6 +238,21 @@ function RunSession.Choose(self: Session, index: number)
 	end
 end
 
+-- Brings a dead hero back (co-op revive). Only valid from the Death state.
+function RunSession.Revive(self: Session, hpFraction: number, invulnerableSeconds: number)
+	if self.state ~= "Death" then
+		return
+	end
+	self.hp = math.max(1, RunSession.MaxHp(self) * hpFraction)
+	self.invulnerableLeft = invulnerableSeconds
+	self.state = "Playing"
+	if self.pendingLevelUps > 0 then
+		beginLevelUp(self)
+	elseif self.onState then
+		self.onState("Playing")
+	end
+end
+
 function RunSession.Summary(self: Session): Types.RunSummary
 	return {
 		durationSeconds = self.time,

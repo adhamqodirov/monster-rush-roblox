@@ -52,7 +52,27 @@ export type Hero = {
 	armor: number,
 	critChance: number,
 }
+export type PartyRules = {
+	maxPlayers: number,
+	hpPerExtraPlayer: number,
+	spawnPerExtraPlayer: number,
+	bossHpPerExtraPlayer: number,
+	xpShare: number,
+	xpShareRange: number,
+	reviveSeconds: number,
+	reviveRadius: number,
+	reviveHpFraction: number,
+	reviveInvulnSeconds: number,
+	levelUpInvulnSeconds: number,
+	spawnHalfWidth: number,
+	spawnUp: number,
+	spawnDown: number,
+	snapshotHz: number,
+	resultsSeconds: number,
+	maxUnits: number,
+}
 export type Content = {
+	party: PartyRules,
 	runLengthSeconds: number,
 	maxAliveEnemies: number,
 	bossTimes: { number },

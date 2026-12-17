@@ -72,6 +72,25 @@ local function shop(id, stat, kind, perLevel, cost): Types.ShopUpgrade
 end
 
 local Content: Types.Content = {
+	party = {
+		maxPlayers = 4,
+		hpPerExtraPlayer = 0.6, -- enemy HP x (1 + 0.6 * (players - 1))
+		spawnPerExtraPlayer = 0.4, -- spawn rate x (1 + 0.4 * (players - 1))
+		bossHpPerExtraPlayer = 1, -- boss HP x players
+		xpShare = 0.5, -- teammates in range get this share of a picked-up gem
+		xpShareRange = 12,
+		reviveSeconds = 3,
+		reviveRadius = 1.8,
+		reviveHpFraction = 0.4,
+		reviveInvulnSeconds = 2,
+		levelUpInvulnSeconds = 1.5,
+		spawnHalfWidth = 11, -- server-side stand-in for the camera frustum, in sim units
+		spawnUp = 15,
+		spawnDown = 10,
+		snapshotHz = 12,
+		resultsSeconds = 12,
+		maxUnits = 500, -- arena half-size the wire format can encode
+	},
 	runLengthSeconds = 600,
 	maxAliveEnemies = 150,
 	bossTimes = { 300, 540 },

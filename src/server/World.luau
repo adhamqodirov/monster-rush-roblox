@@ -211,6 +211,21 @@ function World.build()
 	spawn.CanCollide = false
 	spawn.Neutral = true
 	spawn.Parent = arena
+	local sign = Instance.new("BillboardGui")
+	sign.Size = UDim2.fromOffset(360, 60)
+	sign.StudsOffset = Vector3.new(0, 14, 0)
+	sign.AlwaysOnTop = true
+	sign.Adornee = spawn
+	sign.Parent = spawn
+	local text = Instance.new("TextLabel")
+	text.BackgroundTransparency = 1
+	text.Size = UDim2.fromScale(1, 1)
+	text.Font = Enum.Font.GothamBlack
+	text.TextScaled = true
+	text.TextColor3 = Color3.fromRGB(255, 214, 120)
+	text.TextStrokeTransparency = 0.3
+	text.Text = "MONSTER RUSH - LOBBY"
+	text.Parent = sign
 end
 
 return World
