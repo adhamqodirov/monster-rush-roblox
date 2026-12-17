@@ -237,10 +237,33 @@ function Lobby.Step(self: any, dt: number)
 	if not run then
 		return
 	end
+	local t0 = os.clock()
 	run:Step(math.min(dt, 0.1))
+	if Debug.enabled() then
+		self:_measure((os.clock() - t0) * 1000, run)
+	end
 	if run.phase == "Ended" and self.resultsAt > 0 and os.clock() >= self.resultsAt then
 		self.resultsAt = 0
 		self:_endRun()
+	end
+end
+
+-- Studio-only: exposes server step cost as workspace attributes so MCP playtests can read them.
+function Lobby._measure(self: any, ms: number, run: any)
+	local st = self.stats
+	if not st then
+		st = { sum = 0, n = 0, max = 0, t = os.clock() }
+		self.stats = st
+	end
+	st.sum += ms
+	st.n += 1
+	st.max = math.max(st.max, ms)
+	if os.clock() - st.t >= 1 then
+		workspace:SetAttribute("StepMsAvg", st.sum / st.n)
+		workspace:SetAttribute("StepMsMax", st.max)
+		workspace:SetAttribute("Enemies", run.enemies.alive)
+		workspace:SetAttribute("RunTime", run.time)
+		st.sum, st.n, st.max, st.t = 0, 0, 0, os.clock()
 	end
 end
 

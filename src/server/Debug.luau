@@ -10,7 +10,7 @@ function Debug.enabled(): boolean
 	return RunService:IsStudio() and Workspace:GetAttribute("PartyDebug") == true
 end
 
--- ops: bot | forceStart | skip <seconds> | immortal <bool> | hurt <slot> <amount> | clearEnemies
+-- ops: bot | forceStart | skip <seconds> | immortal <bool> | hurt <slot> <amount> | give <slot> <id> | clearEnemies
 function Debug.handle(lobby: any, _player: Player, op: any, arg: any, arg2: any)
 	if not Debug.enabled() then
 		return
@@ -29,6 +29,13 @@ function Debug.handle(lobby: any, _player: Player, op: any, arg: any, arg2: any)
 		if m then
 			m.session.invulnerableLeft = 0
 			run:HurtMember(m, arg2, m.x, m.y)
+		end
+	elseif op == "give" and run and type(arg) == "number" and type(arg2) == "string" then
+		local m = run.members[arg]
+		if m then
+			local lv = 5
+			m.session.owned[arg2] = lv
+			m.dirty = true
 		end
 	elseif op == "clearEnemies" and run then
 		run.enemies:ClearAll()
